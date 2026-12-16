@@ -5,8 +5,11 @@
   "main": "index.js",
   "scripts": {
     "test": "mocha",
-    "test:checkout": "mocha test/e2e/checkout.test.js",
-    "test:results": "mocha test/e2e/results.test.js",
+    "test:checkout": "mocha --no-config --timeout 30000 -R allure-mocha -O \"resultsDir=allure-results,extraReporters=spec\" test/e2e/checkout.test.js",
+    "test:results": "mocha --no-config --timeout 30000 -R allure-mocha -O \"resultsDir=allure-results,extraReporters=spec\" test/e2e/results.test.js",
+    "test:click-retry": "mocha --no-config --timeout 30000 -R allure-mocha -O \"resultsDir=allure-results,extraReporters=spec\" test/unit/clickWithRetry.test.js",
+    "test:selenium-assessment": "mocha --no-config --timeout 30000 -R allure-mocha -O \"resultsDir=allure-results,extraReporters=spec\" test/e2e/checkout.test.js test/e2e/results.test.js test/unit/clickWithRetry.test.js",
+    "test:selenium-report": "npm run test:selenium-assessment && npm run allure:generate",
     "test:report": "npm test && npm run allure:generate",
     "allure:generate": "allure generate ./allure-results --clean -o ./allure-report",
     "allure:open": "allure open ./allure-report",
@@ -21,6 +24,8 @@
   "devDependencies": {
     "allure": "^3.34.1",
     "allure-mocha": "^3.16.0",
-    "mocha": "^11.8.0"
+    "chai": "^4.5.0",
+    "mocha": "^11.8.0",
+    "sinon": "^22.1.0"
   }
 }
