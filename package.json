@@ -4,13 +4,22 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "test:checkout": "node --test test/e2e/checkout.test.js"
+    "test": "mocha",
+    "test:checkout": "mocha test/e2e/checkout.test.js",
+    "test:report": "npm test && npm run allure:generate",
+    "allure:generate": "allure generate ./allure-results --clean -o ./allure-report",
+    "allure:open": "allure open ./allure-report",
+    "allure:serve": "allure serve ./allure-results"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "selenium-webdriver": "^4.28.1"
+  },
+  "devDependencies": {
+    "allure": "^3.34.1",
+    "allure-mocha": "^3.16.0",
+    "mocha": "^11.8.0"
   }
 }
