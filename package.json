@@ -6,6 +6,7 @@
   "scripts": {
     "test": "mocha",
     "test:checkout": "mocha test/e2e/checkout.test.js",
+    "test:results": "mocha test/e2e/results.test.js",
     "test:report": "npm test && npm run allure:generate",
     "allure:generate": "allure generate ./allure-results --clean -o ./allure-report",
     "allure:open": "allure open ./allure-report",
